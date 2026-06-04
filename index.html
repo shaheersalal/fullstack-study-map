@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Full Stack Architecture Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0a0c10;
+  --bg2:#12151c;
+  --bg3:#1a1e28;
+  --border:#252a38;
+  --border2:#2f3649;
+  --text:#e8eaf2;
+  --muted:#6b7494;
+  --accent:#4f9cf9;
+  --accent2:#7c6af5;
+  --accent3:#2ecf8b;
+  --accent4:#f5a623;
+  --accent5:#f06060;
+  --accent6:#e879a0;
+  --mono:'Space Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+.header{
+  padding:28px 40px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  position:sticky;
+  top:0;
+  background:rgba(10,12,16,0.92);
+  backdrop-filter:blur(12px);
+  z-index:100;
+}
+.header-dot{
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--accent3);
+  box-shadow:0 0 8px var(--accent3);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.header h1{
+  font-family:var(--mono);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:0.04em;
+  color:var(--text);
+}
+.header-sub{
+  font-size:12px;
+  color:var(--muted);
+  font-family:var(--mono);
+  margin-left:auto;
+}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:calc(100vh - 69px)}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:260px;
+  min-width:260px;
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  padding:16px 0;
+  background:var(--bg);
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+.nav-section{
+  padding:8px 20px 4px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 20px;
+  cursor:pointer;
+  transition:background 0.15s;
+  border-left:2px solid transparent;
+  font-size:13px;
+  color:var(--muted);
+}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{
+  background:var(--bg3);
+  color:var(--text);
+  border-left-color:var(--accent);
+}
+.nav-dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+/* ── MAIN CONTENT ── */
+.main{
+  flex:1;
+  overflow-y:auto;
+  padding:36px 48px;
+}
+.main::-webkit-scrollbar{width:4px}
+.main::-webkit-scrollbar-track{background:transparent}
+.main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── SECTION VIEW ── */
+.section-view{display:none}
+.section-view.active{display:block}
+
+.section-header{
+  margin-bottom:32px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.section-tag{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:3px;
+  margin-bottom:12px;
+}
+.section-header h2{
+  font-family:var(--mono);
+  font-size:22px;
+  font-weight:700;
+  line-height:1.3;
+  margin-bottom:8px;
+}
+.section-header .desc{
+  font-size:15px;
+  color:var(--muted);
+  max-width:620px;
+  line-height:1.7;
+}
+
+/* ── CONCEPT CARDS ── */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:16px;
+  margin-bottom:32px;
+}
+.card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  transition:border-color 0.2s, transform 0.15s;
+  cursor:default;
+}
+.card:hover{
+  border-color:var(--border2);
+  transform:translateY(-1px);
+}
+.card-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.card-icon{
+  width:32px;height:32px;
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  flex-shrink:0;
+}
+.card-title{
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  color:var(--text);
+}
+.card-sub{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:1px;
+}
+.card p{
+  font-size:13px;
+  color:#9ba3c0;
+  line-height:1.65;
+}
+
+/* ── CODE BLOCK ── */
+.code-block{
+  background:#0d1017;
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  margin:16px 0;
+}
+.code-header{
+  background:var(--bg3);
+  padding:8px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.code-lang{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+}
+.code-body{
+  padding:16px;
+  font-family:var(--mono);
+  font-size:12px;
+  line-height:1.8;
+  overflow-x:auto;
+  white-space:pre;
+  color:#c9d1e8;
+}
+.kw{color:#b28cf0}
+.fn{color:#6fc3f7}
+.str{color:#7eca95}
+.cm{color:#4a5470}
+.num{color:#f5a623}
+.cls{color:#f5c87a}
+
+/* ── FLOW DIAGRAM ── */
+.flow{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0;
+  margin:20px 0;
+  padding:20px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.flow-node{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  min-width:80px;
+}
+.flow-box{
+  padding:8px 14px;
+  border-radius:6px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  text-align:center;
+  white-space:nowrap;
+}
+.flow-label{
+  font-size:10px;
+  color:var(--muted);
+  text-align:center;
+}
+.flow-arrow{
+  font-size:16px;
+  color:var(--border2);
+  padding:0 4px;
+  align-self:center;
+  margin-bottom:18px;
+}
+
+/* ── TABLE ── */
+.data-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0;
+  font-size:13px;
+}
+.data-table th{
+  text-align:left;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.05em;
+  color:var(--muted);
+  padding:8px 14px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+}
+.data-table td{
+  padding:9px 14px;
+  border:1px solid var(--border);
+  color:#9ba3c0;
+  background:var(--bg2);
+  vertical-align:top;
+  line-height:1.5;
+}
+.data-table tr:hover td{background:var(--bg3)}
+
+/* ── PILL TAGS ── */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pill{
+  padding:4px 12px;
+  border-radius:20px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.03em;
+}
+
+/* ── CALLOUT ── */
+.callout{
+  border-left:3px solid;
+  padding:14px 18px;
+  border-radius:0 8px 8px 0;
+  margin:16px 0;
+  font-size:13px;
+  line-height:1.65;
+}
+.callout-title{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+/* ── LIFECYCLE STEPS ── */
+.lifecycle{
+  counter-reset:step;
+  margin:20px 0;
+}
+.lifecycle-step{
+  display:flex;
+  gap:16px;
+  margin-bottom:4px;
+  position:relative;
+}
+.lifecycle-step::before{
+  content:none;
+}
+.step-num{
+  width:28px;height:28px;
+  border-radius:50%;
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  color:var(--accent);
+  flex-shrink:0;
+  margin-top:2px;
+}
+.step-line{
+  position:absolute;
+  left:14px;top:30px;bottom:-4px;
+  width:1px;
+  background:var(--border);
+}
+.lifecycle-step:last-child .step-line{display:none}
+.step-content{padding-bottom:20px}
+.step-title{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:3px;
+}
+.step-desc{font-size:13px;color:#8a93b2;line-height:1.6}
+
+/* ── SQL TABLE DEMO ── */
+.sql-table-wrap{
+  overflow-x:auto;
+  margin:16px 0;
+}
+.sql-tbl{
+  border-collapse:collapse;
+  font-family:var(--mono);
+  font-size:12px;
+  min-width:400px;
+}
+.sql-tbl th{
+  background:#1d2535;
+  color:var(--accent);
+  padding:8px 16px;
+  border:1px solid var(--border2);
+  text-align:left;
+  font-weight:700;
+  letter-spacing:0.05em;
+}
+.sql-tbl td{
+  padding:7px 16px;
+  border:1px solid var(--border);
+  color:#b0bbd8;
+  background:var(--bg2);
+}
+.sql-tbl tr:hover td{background:var(--bg3)}
+.pk{color:var(--accent4);font-size:10px;vertical-align:super}
+.fk{color:var(--accent3);font-size:10px;vertical-align:super}
+
+/* ── N8N WORKFLOW VISUAL ── */
+.wf-row{
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  margin:16px 0;
+  flex-wrap:wrap;
+  gap:2px;
+}
+.wf-node{
+  flex:1;
+  min-width:110px;
+  padding:12px 14px;
+  border-radius:8px;
+  border:1px solid;
+  position:relative;
+}
+.wf-node::after{
+  content:'→';
+  position:absolute;
+  right:-14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:14px;
+  z-index:1;
+}
+.wf-node:last-child::after{content:none}
+.wf-type{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.08em;margin-bottom:4px}
+.wf-name{font-size:12px;color:var(--text);font-weight:500;margin-bottom:2px}
+.wf-note{font-size:11px;color:var(--muted)}
+
+/* color themes per section */
+.c-teal-bg{background:rgba(14,110,86,0.12);border-color:#0F6E56}
+.c-teal-t{color:#2ecf8b}
+.c-blue-bg{background:rgba(24,95,165,0.12);border-color:#185FA5}
+.c-blue-t{color:#4f9cf9}
+.c-amber-bg{background:rgba(133,79,11,0.12);border-color:#854F0B}
+.c-amber-t{color:#f5a623}
+.c-coral-bg{background:rgba(153,60,29,0.15);border-color:#993C1D}
+.c-coral-t{color:#f06060}
+.c-purple-bg{background:rgba(83,74,183,0.12);border-color:#534AB7}
+.c-purple-t{color:#b28cf0}
+.c-pink-bg{background:rgba(153,53,86,0.12);border-color:#993556}
+.c-pink-t{color:#e879a0}
+.c-gray-bg{background:rgba(95,94,90,0.1);border-color:#444441}
+.c-gray-t{color:#a0a090}
+
+/* responsive */
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:24px 20px}
+  .cards-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-dot"></div>
+  <h1>FULL STACK ARCHITECTURE</h1>
+  <span class="header-sub">Interactive Study Map — click any section</span>
+</div>
+
+<div class="app">
+
+<!-- ── SIDEBAR NAVIGATION ── -->
+<nav class="sidebar">
+  <div class="nav-section">Layers</div>
+  <div class="nav-item active" onclick="show('overview')">
+    <div class="nav-dot" style="background:#6b7494"></div> Overview
+  </div>
+  <div class="nav-item" onclick="show('user')">
+    <div class="nav-dot" style="background:#2ecf8b"></div> User / Browser
+  </div>
+  <div class="nav-item" onclick="show('frontend')">
+    <div class="nav-dot" style="background:#b28cf0"></div> Frontend
+  </div>
+  <div class="nav-item" onclick="show('api')">
+    <div class="nav-dot" style="background:#f06060"></div> API Layer
+  </div>
+  <div class="nav-item" onclick="show('backend')">
+    <div class="nav-dot" style="background:#4f9cf9"></div> Backend / Server
+  </div>
+  <div class="nav-item" onclick="show('data')">
+    <div class="nav-dot" style="background:#f5a623"></div> Data Layer
+  </div>
+  <div class="nav-section">Deep Dives</div>
+  <div class="nav-item" onclick="show('postgres')">
+    <div class="nav-dot" style="background:#f5a623"></div> PostgreSQL
+  </div>
+  <div class="nav-item" onclick="show('redis')">
+    <div class="nav-dot" style="background:#f06060"></div> Redis
+  </div>
+  <div class="nav-item" onclick="show('docker')">
+    <div class="nav-dot" style="background:#4f9cf9"></div> Docker
+  </div>
+  <div class="nav-item" onclick="show('vectordb')">
+    <div class="nav-dot" style="background:#e879a0"></div> Vector DB / Qdrant
+  </div>
+  <div class="nav-item" onclick="show('ai')">
+    <div class="nav-dot" style="background:#e879a0"></div> AI / LLM / RAG
+  </div>
+  <div class="nav-section">Tooling</div>
+  <div class="nav-item" onclick="show('n8n')">
+    <div class="nav-dot" style="background:#2ecf8b"></div> n8n Automation
+  </div>
+  <div class="nav-item" onclick="show('linux')">
+    <div class="nav-dot" style="background:#a0a090"></div> Linux / OS
+  </div>
+  <div class="nav-item" onclick="show('lifecycle')">
+    <div class="nav-dot" style="background:#4f9cf9"></div> Request Lifecycle
+  </div>
+  <div class="nav-item" onclick="show('languages')">
+    <div class="nav-dot" style="background:#6b7494"></div> Languages Map
+  </div>
+</nav>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="main">
+
+<!-- ══════════════════════ OVERVIEW ══════════════════════ -->
+<section class="section-view active" id="s-overview">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(107,116,148,0.15);color:#6b7494">START HERE</div>
+    <h2>How a Computer / Web App Works</h2>
+    <p class="desc">A modern web app is a stack of layers. Each layer has one job. Data flows top to bottom on a request, bottom to top on a response. Click any section in the sidebar to explore each layer in detail.</p>
+  </div>
+
+  <div class="flow" style="justify-content:center;gap:0">
+    <div class="flow-node">
+      <div class="flow-box" style="background:rgba(14,110,86,0.15);border:1px solid #0F6E56;color:#2ecf8b">USER</div>
+      <div class="flow-label">Browser / App</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:rgba(83,74,183,0.15);border:1px solid #534AB7;color:#b28cf0">FRONTEND</div>
+      <div class="flow-label">React / HTML / JS</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:rgba(153,60,29,0.2);border:1px solid #993C1D;color:#f06060">API</div>
+      <div class="flow-label">REST / Nginx</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:rgba(24,95,165,0.15);border:1px solid #185FA5;color:#4f9cf9">BACKEND</div>
+      <div class="flow-label">FastAPI / Python</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:rgba(133,79,11,0.15);border:1px solid #854F0B;color:#f5a623">DATA</div>
+      <div class="flow-label">Postgres / Redis</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:rgba(153,53,86,0.15);border:1px solid #993556;color:#e879a0">AI</div>
+      <div class="flow-label">LLM / Qdrant</div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-node">
+      <div class="flow-box" style="background:rgba(95,94,90,0.12);border:1px solid #444441;color:#a0a090">OS</div>
+      <div class="flow-label">Linux / Docker</div>
+    </div>
+  </div>
+
+  <div class="callout" style="border-color:var(--accent3);background:rgba(46,207,139,0.06)">
+    <div class="callout-title" style="color:var(--accent3)">Mental Model</div>
+    Think of it like a restaurant. The <b>user</b> is the customer. The <b>frontend</b> is the menu and waiter. The <b>API</b> is the order ticket. The <b>backend</b> is the kitchen. The <b>database</b> is the pantry. The <b>OS/Linux</b> is the building itself. Everything runs on top of it.
+  </div>
+
+  <div class="cards-grid">
+    <div class="card" onclick="show('frontend')" style="cursor:pointer">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(83,74,183,0.15)">🎨</div>
+        <div><div class="card-title">Frontend</div><div class="card-sub">What users see and touch</div></div>
+      </div>
+      <p>React, HTML, CSS, JavaScript. Runs in the browser. Sends requests to the API. Renders responses as UI.</p>
+    </div>
+    <div class="card" onclick="show('backend')" style="cursor:pointer">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(24,95,165,0.15)">⚙️</div>
+        <div><div class="card-title">Backend</div><div class="card-sub">Where the logic runs</div></div>
+      </div>
+      <p>FastAPI, Python, Node.js. Receives API calls, runs business logic, talks to databases, returns JSON.</p>
+    </div>
+    <div class="card" onclick="show('data')" style="cursor:pointer">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(133,79,11,0.15)">🗄️</div>
+        <div><div class="card-title">Data</div><div class="card-sub">Where data is stored</div></div>
+      </div>
+      <p>PostgreSQL for relational data. Redis for cache/queues. Qdrant for vectors. MinIO for files.</p>
+    </div>
+    <div class="card" onclick="show('ai')" style="cursor:pointer">
+      <div class="card-head">
+        <div class="card-icon" style="background:rgba(153,53,86,0.15)">🤖</div>
+        <div><div class="card-title">AI Layer</div><div class="card-sub">RAG, embeddings, LLMs</div></div>
+      </div>
+      <p>Text → embeddings → vector search → LLM generates answer. This is the RAG pipeline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ USER / BROWSER ══════════════════════ -->
+<section class="section-view" id="s-user">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(46,207,139,0.12);color:#2ecf8b">LAYER 1</div>
+    <h2>User / Browser</h2>
+    <p class="desc">The user opens a browser (Chrome, Safari, Firefox). The browser is a program that can download HTML/CSS/JS files and render them as a visual interface. It also runs JavaScript code.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(14,110,86,0.15)">🌐</div><div><div class="card-title">What the browser does</div></div></div>
+      <p>Downloads HTML from a server. Parses it into a DOM (Document Object Model — a tree of elements). Downloads CSS and applies visual styles. Downloads and runs JavaScript. Renders pixels on screen.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(14,110,86,0.15)">📡</div><div><div class="card-title">HTTP Requests</div></div></div>
+      <p>Every time the frontend needs data, the browser sends an HTTP request to the server. The server replies with a response (usually JSON). This is how frontend and backend talk.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(14,110,86,0.15)">🔒</div><div><div class="card-title">HTTPS</div></div></div>
+      <p>The "S" means the connection is encrypted with TLS/SSL. No one can read the data in transit. Every production website uses HTTPS. Managed by certificates (Let's Encrypt, Cloudflare).</p>
+    </div>
+  </div>
+  <div class="callout" style="border-color:#2ecf8b;background:rgba(46,207,139,0.06)">
+    <div class="callout-title" style="color:#2ecf8b">Key Concept: DNS</div>
+    When you type <code>google.com</code>, your computer asks a DNS server "what IP address is this?" DNS returns something like <code>142.250.80.46</code>. Your browser then connects to that IP. DNS is the internet's phone book.
+  </div>
+</section>
+
+<!-- ══════════════════════ FRONTEND ══════════════════════ -->
+<section class="section-view" id="s-frontend">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(83,74,183,0.12);color:#b28cf0">LAYER 2</div>
+    <h2>Frontend Layer</h2>
+    <p class="desc">The code that runs inside the user's browser. Written in HTML, CSS, and JavaScript. Frameworks like React make it easier to build complex UIs by breaking them into reusable components.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(83,74,183,0.15)">📄</div><div><div class="card-title">HTML</div><div class="card-sub">Structure</div></div></div>
+      <p>Defines what elements exist on the page. Headings, paragraphs, buttons, forms, images. Think of it as the skeleton of the page.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(83,74,183,0.15)">🎨</div><div><div class="card-title">CSS</div><div class="card-sub">Style</div></div></div>
+      <p>Controls how elements look. Colors, fonts, layout, spacing, animations. Tailwind CSS provides pre-built utility classes so you write less CSS by hand.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(83,74,183,0.15)">⚡</div><div><div class="card-title">JavaScript</div><div class="card-sub">Behaviour</div></div></div>
+      <p>Makes pages interactive. Handles clicks, form submissions, animations, API calls. TypeScript is JavaScript with type safety added — catches bugs before they run.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(83,74,183,0.15)">⚛️</div><div><div class="card-title">React</div><div class="card-sub">Component framework</div></div></div>
+      <p>Instead of writing raw HTML, you write components — reusable UI pieces. React manages which parts of the screen need to re-render when data changes. Used with hooks like <code>useState</code>, <code>useEffect</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(83,74,183,0.15)">📦</div><div><div class="card-title">Vite</div><div class="card-sub">Build tool</div></div></div>
+      <p>Bundles all your JS/TS/CSS files into optimised files the browser can load. In development, it gives you hot-reload (changes show instantly without refreshing). In production, it minifies everything.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(83,74,183,0.15)">🧩</div><div><div class="card-title">shadcn/ui</div><div class="card-sub">Component library</div></div></div>
+      <p>Pre-built, accessible UI components (buttons, modals, tables, etc.) that you copy into your project and customise. Built on Radix UI primitives + Tailwind styling.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">React Component — TypeScript</span></div>
+    <div class="code-body"><span class="kw">import</span> { <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="kw">export default function</span> <span class="fn">UserCard</span>({ name, email }: { name: <span class="cls">string</span>, email: <span class="cls">string</span> }) {
+  <span class="kw">const</span> [liked, setLiked] = <span class="fn">useState</span>(<span class="kw">false</span>)
+
+  <span class="kw">return</span> (
+    &lt;<span class="fn">div</span> className=<span class="str">"card"</span>&gt;
+      &lt;<span class="fn">h2</span>&gt;{name}&lt;/<span class="fn">h2</span>&gt;
+      &lt;<span class="fn">p</span>&gt;{email}&lt;/<span class="fn">p</span>&gt;
+      &lt;<span class="fn">button</span> onClick={() =&gt; <span class="fn">setLiked</span>(!liked)}&gt;
+        {liked ? <span class="str">'❤️ Liked'</span> : <span class="str">'🤍 Like'</span>}
+      &lt;/<span class="fn">button</span>&gt;
+    &lt;/<span class="fn">div</span>&gt;
+  )
+}</div>
+  </div>
+  <div class="callout" style="border-color:#b28cf0;background:rgba(83,74,183,0.07)">
+    <div class="callout-title" style="color:#b28cf0">Language: TypeScript / JavaScript</div>
+    Frontend code ONLY runs in the browser. It cannot directly access your database. It must go through the API to get data. This is a security boundary — the browser is untrusted.
+  </div>
+</section>
+
+<!-- ══════════════════════ API LAYER ══════════════════════ -->
+<section class="section-view" id="s-api">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(153,60,29,0.15);color:#f06060">LAYER 3</div>
+    <h2>API Layer</h2>
+    <p class="desc">API = Application Programming Interface. It's the contract between frontend and backend. The frontend sends a request to a URL endpoint, the backend processes it and sends back JSON data.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,60,29,0.15)">🔗</div><div><div class="card-title">REST API</div><div class="card-sub">Most common pattern</div></div></div>
+      <p>Uses HTTP verbs: GET (read), POST (create), PUT/PATCH (update), DELETE (remove). Each resource has a URL like <code>/api/users/1</code>. Responses are JSON.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,60,29,0.15)">🚦</div><div><div class="card-title">Nginx</div><div class="card-sub">Reverse proxy</div></div></div>
+      <p>Sits in front of your app. Routes incoming requests to the right service. Handles SSL termination, load balancing, static file serving, rate limiting. The traffic cop of your stack.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,60,29,0.15)">🔄</div><div><div class="card-title">WebSockets</div><div class="card-sub">Real-time connection</div></div></div>
+      <p>Unlike HTTP (request → response), WebSockets keep a persistent connection open. Server can push data to the client anytime. Used for live chat, notifications, streaming AI responses.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,60,29,0.15)">🌊</div><div><div class="card-title">SSE (Server-Sent Events)</div><div class="card-sub">One-way streaming</div></div></div>
+      <p>Server streams data to the browser over a single HTTP connection. Used for AI chat where the LLM response comes token-by-token. Simpler than WebSockets when you only need server → client flow.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,60,29,0.15)">📊</div><div><div class="card-title">GraphQL</div><div class="card-sub">Query language for APIs</div></div></div>
+      <p>Alternative to REST. The client specifies exactly what data it needs in a query. Avoids over-fetching (getting too much data) or under-fetching (needing multiple requests). Used by large apps like GitHub, Shopify.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">HTTP Request / Response example</span></div>
+    <div class="code-body"><span class="cm">// Frontend sends this:</span>
+<span class="fn">fetch</span>(<span class="str">'/api/users/1'</span>, {
+  method: <span class="str">'GET'</span>,
+  headers: { <span class="str">'Authorization'</span>: <span class="str">'Bearer eyJ...'</span> }
+})
+
+<span class="cm">// Server responds with this JSON:</span>
+{
+  <span class="str">"id"</span>: <span class="num">1</span>,
+  <span class="str">"name"</span>: <span class="str">"Shaheer"</span>,
+  <span class="str">"email"</span>: <span class="str">"shaheer@example.com"</span>,
+  <span class="str">"created_at"</span>: <span class="str">"2025-01-01T00:00:00Z"</span>
+}</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ BACKEND ══════════════════════ -->
+<section class="section-view" id="s-backend">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(24,95,165,0.12);color:#4f9cf9">LAYER 4</div>
+    <h2>Backend / Server Layer</h2>
+    <p class="desc">The backend is where all the logic runs securely, away from the user. It receives API requests, runs business rules, reads/writes data, calls external services, and returns responses.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">🐍</div><div><div class="card-title">FastAPI</div><div class="card-sub">Python web framework</div></div></div>
+      <p>Defines URL routes and what happens when they're called. Extremely fast, async-native, auto-generates API docs (Swagger UI at <code>/docs</code>). Type hints everywhere for safety. The preferred Python backend.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">🟨</div><div><div class="card-title">Node.js / Express</div><div class="card-sub">JS on the server</div></div></div>
+      <p>Runs JavaScript outside the browser (on the server). Express is a minimal framework for building APIs. Used when you want the same language (JS/TS) on both frontend and backend.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">🔐</div><div><div class="card-title">JWT Auth</div><div class="card-sub">Stateless authentication</div></div></div>
+      <p>JSON Web Token. User logs in → server creates a signed token → client stores it → sends it with every request. Server verifies the signature without hitting the database every time. Stateless and scalable.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">⚙️</div><div><div class="card-title">Celery</div><div class="card-sub">Background task queue</div></div></div>
+      <p>Some tasks are too slow to do during an HTTP request (sending emails, processing PDFs, training). Celery runs them in the background. FastAPI queues the task, Celery workers pick it up asynchronously.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">📁</div><div><div class="card-title">MinIO / S3</div><div class="card-sub">Object / file storage</div></div></div>
+      <p>Databases are for structured data (rows, columns). For files (PDFs, images, videos), you use object storage. MinIO is a self-hosted S3-compatible store. AWS S3 is the cloud version.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">FastAPI — Python route definition</span></div>
+    <div class="code-body"><span class="kw">from</span> fastapi <span class="kw">import</span> <span class="cls">FastAPI</span>, <span class="cls">Depends</span>
+<span class="kw">from</span> sqlalchemy.orm <span class="kw">import</span> <span class="cls">Session</span>
+
+app = <span class="cls">FastAPI</span>()
+
+<span class="cm"># Route: GET /users/{user_id}</span>
+<span class="fn">@app.get</span>(<span class="str">"/users/{user_id}"</span>)
+<span class="kw">async def</span> <span class="fn">get_user</span>(user_id: <span class="cls">int</span>, db: <span class="cls">Session</span> = <span class="fn">Depends</span>(get_db)):
+    user = db.<span class="fn">query</span>(<span class="cls">User</span>).<span class="fn">filter</span>(<span class="cls">User</span>.id == user_id).<span class="fn">first</span>()
+    <span class="kw">if not</span> user:
+        <span class="kw">raise</span> <span class="cls">HTTPException</span>(status_code=<span class="num">404</span>, detail=<span class="str">"User not found"</span>)
+    <span class="kw">return</span> user</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DATA LAYER ══════════════════════ -->
+<section class="section-view" id="s-data">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(133,79,11,0.12);color:#f5a623">LAYER 5</div>
+    <h2>Data Layer</h2>
+    <p class="desc">Where your data actually lives. Different types of data need different stores. Relational data goes to PostgreSQL. Cache and queues go to Redis. Vectors for AI go to Qdrant. Files go to MinIO/S3.</p>
+  </div>
+  <table class="data-table">
+    <tr><th>Store</th><th>Type</th><th>Best For</th><th>Language</th></tr>
+    <tr><td>PostgreSQL</td><td>Relational (SQL)</td><td>Users, orders, structured records</td><td>SQL</td></tr>
+    <tr><td>Redis</td><td>Key-Value (in-memory)</td><td>Cache, sessions, message queues</td><td>Redis commands</td></tr>
+    <tr><td>MongoDB</td><td>Document (NoSQL)</td><td>Flexible JSON documents</td><td>JSON queries</td></tr>
+    <tr><td>Qdrant</td><td>Vector DB</td><td>Similarity search, AI embeddings</td><td>HTTP/gRPC API</td></tr>
+    <tr><td>MinIO / S3</td><td>Object store</td><td>Files, PDFs, images, videos</td><td>S3 API</td></tr>
+    <tr><td>Kafka</td><td>Event stream</td><td>High-volume event pipelines</td><td>Producers/Consumers</td></tr>
+  </table>
+  <div class="callout" style="border-color:var(--accent4);background:rgba(133,79,11,0.07)">
+    <div class="callout-title" style="color:var(--accent4)">Rule of Thumb</div>
+    Ask: "Is this structured with rows and columns that relate to each other?" → PostgreSQL. "Do I need this instantly, a hundred times a second?" → Redis. "Is this text that needs to be searched by meaning, not exact words?" → Vector DB (Qdrant).
+  </div>
+</section>
+
+<!-- ══════════════════════ POSTGRESQL ══════════════════════ -->
+<section class="section-view" id="s-postgres">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(133,79,11,0.12);color:#f5a623">DATABASE</div>
+    <h2>PostgreSQL</h2>
+    <p class="desc">A relational database. Data lives in tables (like spreadsheets). Tables have columns (fields) and rows (records). Tables can be linked to each other. You query it with SQL.</p>
+  </div>
+
+  <div style="margin-bottom:24px">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:0.06em;text-transform:uppercase">Example: users table</div>
+    <div class="sql-table-wrap">
+      <table class="sql-tbl">
+        <tr><th>id <span style="color:#f5a623;font-size:10px">PK</span></th><th>name</th><th>email</th><th>created_at</th></tr>
+        <tr><td>1</td><td>Shaheer</td><td>shaheer@nexadesk.io</td><td>2025-01-15</td></tr>
+        <tr><td>2</td><td>Sara</td><td>sara@example.com</td><td>2025-02-01</td></tr>
+        <tr><td>3</td><td>Bilal</td><td>bilal@example.com</td><td>2025-03-10</td></tr>
+      </table>
+    </div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin:16px 0 8px;letter-spacing:0.06em;text-transform:uppercase">Example: orders table (linked to users via foreign key)</div>
+    <div class="sql-table-wrap">
+      <table class="sql-tbl">
+        <tr><th>id <span style="color:#f5a623;font-size:10px">PK</span></th><th>user_id <span style="color:#2ecf8b;font-size:10px">FK</span></th><th>amount</th><th>status</th></tr>
+        <tr><td>101</td><td>1</td><td>$50</td><td>paid</td></tr>
+        <tr><td>102</td><td>1</td><td>$30</td><td>pending</td></tr>
+        <tr><td>103</td><td>2</td><td>$20</td><td>paid</td></tr>
+      </table>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px">
+      <span style="color:#f5a623">PK</span> = Primary Key (unique identifier per row) &nbsp;|&nbsp; <span style="color:#2ecf8b">FK</span> = Foreign Key (reference to another table's PK)
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">SQL — core operations</span></div>
+    <div class="code-body"><span class="cm">-- Read: get all users</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> users;
+
+<span class="cm">-- Read: get one user by ID</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> users <span class="kw">WHERE</span> id = <span class="num">1</span>;
+
+<span class="cm">-- Create: insert a new user</span>
+<span class="kw">INSERT INTO</span> users (name, email) <span class="kw">VALUES</span> (<span class="str">'Zara'</span>, <span class="str">'zara@x.com'</span>);
+
+<span class="cm">-- Update: change a name</span>
+<span class="kw">UPDATE</span> users <span class="kw">SET</span> name = <span class="str">'Zara Khan'</span> <span class="kw">WHERE</span> id = <span class="num">3</span>;
+
+<span class="cm">-- Delete: remove a row</span>
+<span class="kw">DELETE FROM</span> users <span class="kw">WHERE</span> id = <span class="num">3</span>;
+
+<span class="cm">-- JOIN: combine users + orders</span>
+<span class="kw">SELECT</span> u.name, o.amount
+<span class="kw">FROM</span> users u
+<span class="kw">JOIN</span> orders o <span class="kw">ON</span> o.user_id = u.id
+<span class="kw">WHERE</span> o.status = <span class="str">'paid'</span>;</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Python connection</div></div>
+      <p><code>psycopg2</code> = raw SQL driver. <code>SQLAlchemy</code> = ORM (you write Python objects, it writes SQL). <code>Supabase</code> = Postgres + REST API + auth out of the box.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Why Postgres over MySQL?</div></div>
+      <p>Better standards compliance, native JSON columns, full-text search, extensions (especially <code>pgvector</code> for AI), better performance on complex queries. Industry standard for serious applications.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">pgvector</div></div>
+      <p>A Postgres extension that lets you store vectors (float arrays) as columns. Run similarity search right inside your existing DB. Simpler than running a separate Qdrant for smaller datasets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ REDIS ══════════════════════ -->
+<section class="section-view" id="s-redis">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(153,60,29,0.15);color:#f06060">CACHE & QUEUE</div>
+    <h2>Redis</h2>
+    <p class="desc">Redis is an in-memory data store. Everything lives in RAM, so it's incredibly fast — microsecond reads. Used for caching, sessions, real-time queues, and pub/sub messaging.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(240,96,96,0.15)">⚡</div><div><div class="card-title">Cache</div></div></div>
+      <p>Store the result of an expensive DB query in Redis for 60 seconds. Next 1000 requests get the answer instantly without hitting Postgres. Cache invalidate when data changes.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(240,96,96,0.15)">🎫</div><div><div class="card-title">Sessions</div></div></div>
+      <p>Store user session data (who is logged in, their cart, preferences). Redis' TTL (time-to-live) automatically expires sessions after inactivity. Much faster than Postgres for this.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(240,96,96,0.15)">📬</div><div><div class="card-title">Message Queues</div></div></div>
+      <p>Redis Streams or Redis Lists as queues. FastAPI pushes a job ("process this PDF"), Celery worker picks it up. Decouples request handling from heavy processing.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(240,96,96,0.15)">📢</div><div><div class="card-title">Pub/Sub</div></div></div>
+      <p>Publish/Subscribe messaging. One service publishes an event ("user signed up"), other services subscribed to that channel receive it. Powers real-time features and microservice communication.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Redis commands (Python via redis-py)</span></div>
+    <div class="code-body"><span class="kw">import</span> redis
+r = redis.<span class="fn">Redis</span>(host=<span class="str">'localhost'</span>, port=<span class="num">6379</span>)
+
+<span class="cm"># Cache: store for 60 seconds</span>
+r.<span class="fn">setex</span>(<span class="str">'user:1'</span>, <span class="num">60</span>, <span class="str">'{"name":"Shaheer"}'</span>)
+data = r.<span class="fn">get</span>(<span class="str">'user:1'</span>)  <span class="cm"># returns bytes</span>
+
+<span class="cm"># Queue: push a job</span>
+r.<span class="fn">lpush</span>(<span class="str">'jobs'</span>, <span class="str">'process_pdf:doc_123'</span>)
+
+<span class="cm"># Queue: worker pops it</span>
+job = r.<span class="fn">brpop</span>(<span class="str">'jobs'</span>, timeout=<span class="num">30</span>)
+
+<span class="cm"># Counter: rate limiting</span>
+r.<span class="fn">incr</span>(<span class="str">'hits:user:1'</span>)
+r.<span class="fn">expire</span>(<span class="str">'hits:user:1'</span>, <span class="num">3600</span>)  <span class="cm"># reset after 1hr</span></div>
+  </div>
+  <div class="callout" style="border-color:#f06060;background:rgba(240,96,96,0.06)">
+    <div class="callout-title" style="color:#f06060">Important</div>
+    Redis is in-memory — if the server restarts, data is lost unless you enable persistence (RDB snapshots or AOF logging). Use Redis for data you can afford to recompute. Use Postgres for data you cannot lose.
+  </div>
+</section>
+
+<!-- ══════════════════════ DOCKER ══════════════════════ -->
+<section class="section-view" id="s-docker">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(24,95,165,0.12);color:#4f9cf9">INFRASTRUCTURE</div>
+    <h2>Docker</h2>
+    <p class="desc">Docker packages your app and all its dependencies into a container — a lightweight, isolated environment. "Works on my machine" becomes "works everywhere." Deploy anywhere consistently.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">📦</div><div><div class="card-title">Container</div></div></div>
+      <p>An isolated process with its own filesystem, network, and resources. Runs the same way on your laptop, a VPS, or AWS. Lighter than a VM because it shares the host OS kernel.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">🖼️</div><div><div class="card-title">Image</div></div></div>
+      <p>A blueprint for a container. Defined in a <code>Dockerfile</code>. You build it once, run it anywhere. Images are stored in registries (Docker Hub, GitHub Container Registry).</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">🎼</div><div><div class="card-title">Docker Compose</div></div></div>
+      <p>Run multiple containers together with one command. Define your whole stack (FastAPI + Postgres + Redis + Nginx) in a single <code>docker-compose.yml</code> file. <code>docker compose up</code> starts everything.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(24,95,165,0.15)">🔗</div><div><div class="card-title">Volumes & Networks</div></div></div>
+      <p>Volumes persist data outside the container (so Postgres data survives restarts). Networks let containers talk to each other by name (<code>postgres</code>, <code>redis</code>) without exposing ports to the internet.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">docker-compose.yml — typical stack</span></div>
+    <div class="code-body"><span class="kw">version</span>: <span class="str">'3.9'</span>
+<span class="kw">services</span>:
+  <span class="fn">api</span>:
+    <span class="kw">build</span>: .
+    <span class="kw">ports</span>: [<span class="str">"8000:8000"</span>]
+    <span class="kw">depends_on</span>: [postgres, redis]
+    <span class="kw">environment</span>:
+      DATABASE_URL: <span class="str">postgresql://user:pass@postgres/mydb</span>
+
+  <span class="fn">postgres</span>:
+    <span class="kw">image</span>: postgres:<span class="num">16</span>
+    <span class="kw">volumes</span>: [<span class="str">pgdata:/var/lib/postgresql/data</span>]
+    <span class="kw">environment</span>:
+      POSTGRES_PASSWORD: <span class="str">secret</span>
+
+  <span class="fn">redis</span>:
+    <span class="kw">image</span>: redis:<span class="num">7</span>
+
+  <span class="fn">nginx</span>:
+    <span class="kw">image</span>: nginx
+    <span class="kw">ports</span>: [<span class="str">"80:80"</span>, <span class="str">"443:443"</span>]
+
+<span class="kw">volumes</span>:
+  <span class="fn">pgdata</span>:</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ VECTOR DB ══════════════════════ -->
+<section class="section-view" id="s-vectordb">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(153,53,86,0.12);color:#e879a0">AI INFRASTRUCTURE</div>
+    <h2>Vector DB / Qdrant</h2>
+    <p class="desc">A vector database stores numbers (called embeddings) that represent the meaning of text. Instead of exact keyword search, it finds documents that are semantically similar — the meaning matches, not just the words.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,53,86,0.15)">🔢</div><div><div class="card-title">Embeddings</div></div></div>
+      <p>Text → an array of ~1536 floats. Words with similar meaning land near each other in this high-dimensional space. "Car" and "automobile" are close. "Car" and "pizza" are far. Computed by models like OpenAI's <code>text-embedding-3-small</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,53,86,0.15)">🔍</div><div><div class="card-title">Similarity search</div></div></div>
+      <p>User asks a question → embed it → search Qdrant for the closest stored vectors → retrieve the original text chunks → pass them to the LLM as context. This is the R in RAG (Retrieval-Augmented Generation).</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,53,86,0.15)">📚</div><div><div class="card-title">Collections</div></div></div>
+      <p>Qdrant organises vectors into collections (like tables in Postgres). Each point has a vector + a payload (the original text, metadata). You query by vector distance: cosine similarity, dot product, or Euclidean.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon" style="background:rgba(153,53,86,0.15)">⚡</div><div><div class="card-title">Why not Postgres?</div></div></div>
+      <p>pgvector works for small datasets. Qdrant is purpose-built for millions of vectors — faster indexing (HNSW algorithm), better recall, filtering by metadata + vector simultaneously, and a proper HTTP/gRPC API.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Qdrant — Python SDK</span></div>
+    <div class="code-body"><span class="kw">from</span> qdrant_client <span class="kw">import</span> <span class="cls">QdrantClient</span>
+<span class="kw">from</span> qdrant_client.models <span class="kw">import</span> <span class="cls">PointStruct</span>, <span class="cls">Distance</span>, <span class="cls">VectorParams</span>
+
+client = <span class="cls">QdrantClient</span>(url=<span class="str">"http://localhost:6333"</span>)
+
+<span class="cm"># Create a collection</span>
+client.<span class="fn">create_collection</span>(
+    collection_name=<span class="str">"documents"</span>,
+    vectors_config=<span class="cls">VectorParams</span>(size=<span class="num">1536</span>, distance=<span class="cls">Distance</span>.COSINE)
+)
+
+<span class="cm"># Upsert a document vector</span>
+client.<span class="fn">upsert</span>(collection_name=<span class="str">"documents"</span>, points=[
+    <span class="cls">PointStruct</span>(id=<span class="num">1</span>, vector=embedding, payload={<span class="str">"text"</span>: <span class="str">"..."</span>, <span class="str">"source"</span>: <span class="str">"doc.pdf"</span>})
+])
+
+<span class="cm"># Search by meaning</span>
+results = client.<span class="fn">search</span>(
+    collection_name=<span class="str">"documents"</span>,
+    query_vector=query_embedding,
+    limit=<span class="num">5</span>
+)</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ AI / LLM / RAG ══════════════════════ -->
+<section class="section-view" id="s-ai">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(153,53,86,0.12);color:#e879a0">AI LAYER</div>
+    <h2>AI / LLM / RAG Pipeline</h2>
+    <p class="desc">LLMs (Large Language Models) like GPT-4o and Claude generate text responses to prompts. RAG (Retrieval-Augmented Generation) grounds them with your own documents so they answer from real data, not hallucinations.</p>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:12px;letter-spacing:0.06em;text-transform:uppercase">RAG Pipeline — step by step</div>
+    <div class="lifecycle">
+      <div class="lifecycle-step">
+        <div class="step-num">1</div><div class="step-line"></div>
+        <div class="step-content">
+          <div class="step-title">Ingest documents</div>
+          <div class="step-desc">Load PDFs/text → chunk into small pieces (~500 tokens) → embed each chunk with OpenAI embeddings API → store vectors + original text in Qdrant.</div>
+        </div>
+      </div>
+      <div class="lifecycle-step">
+        <div class="step-num">2</div><div class="step-line"></div>
+        <div class="step-content">
+          <div class="step-title">User asks a question</div>
+          <div class="step-desc">Question arrives at FastAPI endpoint. Embed the question using the same model as the documents.</div>
+        </div>
+      </div>
+      <div class="lifecycle-step">
+        <div class="step-num">3</div><div class="step-line"></div>
+        <div class="step-content">
+          <div class="step-title">Retrieve relevant chunks</div>
+          <div class="step-desc">Search Qdrant for the top-5 most similar vectors to the question embedding. Return the original text from those chunks.</div>
+        </div>
+      </div>
+      <div class="lifecycle-step">
+        <div class="step-num">4</div><div class="step-line"></div>
+        <div class="step-content">
+          <div class="step-title">Build the prompt</div>
+          <div class="step-desc">Construct a prompt: "You are a helpful assistant. Use the following context to answer the question. Context: [retrieved chunks]. Question: [user question]"</div>
+        </div>
+      </div>
+      <div class="lifecycle-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Generate + stream answer</div>
+          <div class="step-desc">Send prompt to GPT-4o or Claude API. Stream the token-by-token response back to the user via SSE. Optionally cite the source documents.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-title">LLM API (OpenAI / Anthropic)</div></div>
+      <p>You send a prompt (text). The API returns generated text. Billed per token. GPT-4o-mini is fast and cheap. GPT-4o is more capable. Claude excels at long context and reasoning.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">LangGraph / LangChain</div></div>
+      <p>Frameworks for building multi-step AI agents. LangGraph is a state machine for AI flows — useful when the AI needs to make decisions, use tools, loop, or branch based on results.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Confidence scoring</div></div>
+      <p>After retrieval, score how relevant the chunks are. If similarity score &lt; threshold → respond "I don't have enough information" instead of hallucinating. Critical for production RAG reliability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ N8N ══════════════════════ -->
+<section class="section-view" id="s-n8n">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(14,110,86,0.12);color:#2ecf8b">AUTOMATION</div>
+    <h2>n8n — Workflow Automation</h2>
+    <p class="desc">n8n is a visual workflow automation tool. You connect nodes together — each node does one thing. Data flows as JSON between nodes. Replaces writing glue code to connect services.</p>
+  </div>
+
+  <div style="margin-bottom:24px">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:12px;letter-spacing:0.06em;text-transform:uppercase">Example: Nexa_Outreach lead scraper pipeline</div>
+    <div class="wf-row">
+      <div class="wf-node c-teal-bg"><div class="wf-type c-teal-t">TRIGGER</div><div class="wf-name">Cron</div><div class="wf-note">runs every day</div></div>
+      <div style="display:flex;align-items:center;padding:0 6px;color:var(--border2);font-size:16px;align-self:center;margin-bottom:0">→</div>
+      <div class="wf-node c-blue-bg"><div class="wf-type c-blue-t">HTTP</div><div class="wf-name">Scrape site</div><div class="wf-note">GET company page</div></div>
+      <div style="display:flex;align-items:center;padding:0 6px;color:var(--border2);font-size:16px;align-self:center;margin-bottom:0">→</div>
+      <div class="wf-node c-amber-bg"><div class="wf-type c-amber-t">CODE</div><div class="wf-name">Extract emails</div><div class="wf-note">regex on HTML</div></div>
+      <div style="display:flex;align-items:center;padding:0 6px;color:var(--border2);font-size:16px;align-self:center;margin-bottom:0">→</div>
+      <div class="wf-node c-coral-bg"><div class="wf-type c-coral-t">IF</div><div class="wf-name">Already exists?</div><div class="wf-note">check Sheet</div></div>
+      <div style="display:flex;align-items:center;padding:0 6px;color:var(--border2);font-size:16px;align-self:center;margin-bottom:0">→</div>
+      <div class="wf-node c-teal-bg"><div class="wf-type c-teal-t">GOOGLE</div><div class="wf-name">Append row</div><div class="wf-note">Nexa_Outreach</div></div>
+      <div style="display:flex;align-items:center;padding:0 6px;color:var(--border2);font-size:16px;align-self:center;margin-bottom:0">→</div>
+      <div class="wf-node c-purple-bg"><div class="wf-type c-purple-t">EMAIL</div><div class="wf-name">Send cold email</div><div class="wf-note">Gmail / SMTP</div></div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-title">Trigger nodes</div></div>
+      <p><b>Webhook</b>: fires when an HTTP request hits a URL. <b>Cron / Schedule</b>: runs on a timer (every hour, daily at 9am). <b>Email trigger</b>: when a new email arrives. <b>Polling</b>: check a service every X minutes.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Action nodes</div></div>
+      <p>400+ built-in integrations: Google Sheets, Gmail, Slack, Notion, Airtable, HTTP, Postgres, Redis, OpenAI, Anthropic, and more. Each node has its own settings panel.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Code node</div></div>
+      <p>Write JavaScript (or Python) inside n8n when built-in nodes aren't enough. Full access to item data. Transform, filter, compute, call libraries. The escape hatch when you need custom logic.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">n8n vs writing code</div></div>
+      <p>n8n = orchestration layer. Your FastAPI = logic layer. n8n handles the "when and what to call." FastAPI handles "how to process it." They complement each other — don't put AI logic in n8n.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="border-color:#2ecf8b;background:rgba(46,207,139,0.06)">
+    <div class="callout-title" style="color:#2ecf8b">Known Bugs You've Already Fixed</div>
+    <b>Bug 1:</b> <code>row_number</code> resolving to 0 on empty sheet — always check if sheet has rows before using row count. <b>Bug 2:</b> <code>Column to Match On</code> requires manual UI config after JSON import — not preserved in exported JSON, must be set in the node UI each time.
+  </div>
+</section>
+
+<!-- ══════════════════════ LINUX ══════════════════════ -->
+<section class="section-view" id="s-linux">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(95,94,90,0.12);color:#a0a090">FOUNDATION</div>
+    <h2>Linux / Operating System</h2>
+    <p class="desc">Every server runs Linux. It manages hardware resources (CPU, RAM, disk), runs processes, handles networking, and provides the filesystem. Docker, Python, Nginx — everything runs on top of Linux.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-head"><div class="card-title">The Kernel</div></div>
+      <p>The core of the OS. Manages CPU scheduling (which process runs when), memory allocation, device drivers, and system calls. Every program talks to hardware through the kernel.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Terminal / Bash</div></div>
+      <p>The command-line interface to Linux. Bash is the shell (script language). You run commands, manage files, start services, install packages (<code>apt install</code>), and write automation scripts.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Processes</div></div>
+      <p>Every running program is a process with a PID (process ID). <code>ps aux</code> lists all. <code>kill 1234</code> stops one. <code>systemctl</code> manages services that start automatically at boot.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Filesystem</div></div>
+      <p>Everything is a file in Linux. <code>/etc</code> = config files. <code>/var</code> = variable data (logs, databases). <code>/home</code> = user files. <code>/tmp</code> = temporary files. <code>/proc</code> = virtual files exposing kernel state.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Networking</div></div>
+      <p>Linux manages network interfaces (<code>eth0</code>, <code>lo</code>), firewall rules (<code>iptables</code>, <code>ufw</code>), and port binding. A server "listens" on a port. <code>0.0.0.0:8000</code> means accept connections on port 8000 from anywhere.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Cloud / VPS</div></div>
+      <p>A VPS (Virtual Private Server) is a Linux machine rented in a data center. AWS EC2, DigitalOcean Droplets, Hetzner — all Linux VMs. You SSH in, run Docker, deploy your stack.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Essential Bash commands</span></div>
+    <div class="code-body"><span class="cm"># Navigate filesystem</span>
+<span class="fn">ls</span> -la            <span class="cm"># list files with permissions</span>
+<span class="fn">cd</span> /home/app      <span class="cm"># change directory</span>
+<span class="fn">pwd</span>               <span class="cm"># print working directory</span>
+
+<span class="cm"># Files</span>
+<span class="fn">cat</span> file.txt      <span class="cm"># print file contents</span>
+<span class="fn">grep</span> <span class="str">"error"</span> app.log  <span class="cm"># search inside file</span>
+<span class="fn">tail</span> -f app.log   <span class="cm"># live-follow a log file</span>
+
+<span class="cm"># Processes</span>
+<span class="fn">ps</span> aux            <span class="cm"># all running processes</span>
+<span class="fn">kill</span> -9 1234      <span class="cm"># force-kill process 1234</span>
+<span class="fn">htop</span>              <span class="cm"># interactive process monitor</span>
+
+<span class="cm"># Docker</span>
+<span class="fn">docker</span> compose up -d    <span class="cm"># start stack in background</span>
+<span class="fn">docker</span> logs api -f      <span class="cm"># follow container logs</span>
+<span class="fn">docker</span> exec -it api bash <span class="cm"># shell into container</span></div>
+  </div>
+</section>
+
+<!-- ══════════════════════ REQUEST LIFECYCLE ══════════════════════ -->
+<section class="section-view" id="s-lifecycle">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(24,95,165,0.12);color:#4f9cf9">END TO END</div>
+    <h2>A Request's Full Journey</h2>
+    <p class="desc">What actually happens when a user types a question into your AI app and hits enter. Every millisecond, every hop across the stack.</p>
+  </div>
+  <div class="lifecycle">
+    <div class="lifecycle-step">
+      <div class="step-num">1</div><div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-title">Browser → DNS → Server IP</div>
+        <div class="step-desc">User hits Enter. Browser looks up <code>nexadesk.io</code> via DNS → gets IP <code>x.x.x.x</code>. Opens TCP connection to port 443 (HTTPS). TLS handshake establishes encrypted tunnel.</div>
+      </div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="step-num">2</div><div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-title">Nginx receives the request</div>
+        <div class="step-desc">Nginx is listening on port 443. Decrypts TLS. Reads the request path: <code>POST /api/chat</code>. Forwards it to FastAPI on port 8000 (reverse proxy). Handles rate limiting.</div>
+      </div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="step-num">3</div><div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-title">FastAPI route handler fires</div>
+        <div class="step-desc">The <code>@app.post("/api/chat")</code> function runs. Validates JWT token from the Authorization header. Parses the request body JSON. Checks Redis cache — has this question been asked before?</div>
+      </div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="step-num">4</div><div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-title">Embed the question</div>
+        <div class="step-desc">Call OpenAI Embeddings API with the user's question. Receive 1536 floats representing its meaning. Takes ~100ms.</div>
+      </div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="step-num">5</div><div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-title">Vector search in Qdrant</div>
+        <div class="step-desc">Search Qdrant collection with the question embedding. Get top-5 most relevant document chunks. Check confidence scores — if all below threshold, return "no relevant documents found."</div>
+      </div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="step-num">6</div><div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-title">Build prompt + call LLM</div>
+        <div class="step-desc">Construct prompt with retrieved context. Call GPT-4o-mini API with streaming enabled. Start receiving tokens as they're generated.</div>
+      </div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="step-num">7</div><div class="step-line"></div>
+      <div class="step-content">
+        <div class="step-title">Stream response via SSE</div>
+        <div class="step-desc">FastAPI streams each token chunk back to the browser using Server-Sent Events. The browser renders words appearing in real time — the "typing" effect.</div>
+      </div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="step-num">8</div>
+      <div class="step-content">
+        <div class="step-title">Log to PostgreSQL</div>
+        <div class="step-desc">After streaming completes, log the conversation (question, answer, sources cited, tokens used, latency) to Postgres. Update usage counters for the subscription tier.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ LANGUAGES MAP ══════════════════════ -->
+<section class="section-view" id="s-languages">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(107,116,148,0.12);color:#6b7494">REFERENCE</div>
+    <h2>Which Language Runs Where</h2>
+    <p class="desc">Different layers of the stack use different programming languages. Each has a reason. None is universal. Knowing which language owns which layer is foundational to navigating the stack.</p>
+  </div>
+  <table class="data-table">
+    <tr><th>Language</th><th>Runs where</th><th>Used for</th><th>Why this layer</th></tr>
+    <tr>
+      <td><span style="color:#f5c842;font-family:var(--mono);font-size:12px">JavaScript / TypeScript</span></td>
+      <td>Browser + Node.js server</td>
+      <td>Frontend UI, React components, some backends</td>
+      <td>Only language that runs natively in browsers. TypeScript adds types to catch bugs early.</td>
+    </tr>
+    <tr>
+      <td><span style="color:#4f9cf9;font-family:var(--mono);font-size:12px">Python</span></td>
+      <td>Backend server</td>
+      <td>FastAPI, AI/ML, data processing, automation</td>
+      <td>Best AI/ML ecosystem (PyTorch, transformers, LangChain). Readable, fast to write. FastAPI is best-in-class for async APIs.</td>
+    </tr>
+    <tr>
+      <td><span style="color:#f06060;font-family:var(--mono);font-size:12px">SQL</span></td>
+      <td>Database layer</td>
+      <td>Querying PostgreSQL, MySQL</td>
+      <td>Declarative language purpose-built for relational data. 50 years old and still the standard. Unavoidable if you use any relational DB.</td>
+    </tr>
+    <tr>
+      <td><span style="color:#a0a090;font-family:var(--mono);font-size:12px">Bash / Shell</span></td>
+      <td>Linux OS</td>
+      <td>Scripts, deployment, automation, cron jobs</td>
+      <td>The native language of Linux. Glues commands together. Every DevOps task — backups, deploys, log rotation — lives here.</td>
+    </tr>
+    <tr>
+      <td><span style="color:#2ecf8b;font-family:var(--mono);font-size:12px">Go</span></td>
+      <td>High-performance backends</td>
+      <td>Microservices, CLIs, infra tools (Docker, Kubernetes, Terraform)</td>
+      <td>Compiles to a single binary, very fast, great concurrency. Used when Python is too slow. Most infra tooling is written in Go.</td>
+    </tr>
+    <tr>
+      <td><span style="color:#e879a0;font-family:var(--mono);font-size:12px">Rust</span></td>
+      <td>Systems programming</td>
+      <td>Ultra-high performance, systems code</td>
+      <td>No garbage collector, memory safe. Used in parts of databases, browser engines, WebAssembly, and infra where Go is still too slow.</td>
+    </tr>
+    <tr>
+      <td><span style="color:#b28cf0;font-family:var(--mono);font-size:12px">YAML / JSON</span></td>
+      <td>Config / Data interchange</td>
+      <td>Docker Compose, n8n workflows, API responses</td>
+      <td>Not programming languages — data formats. YAML for human-written config. JSON for machine-to-machine data exchange over APIs.</td>
+    </tr>
+  </table>
+
+  <div style="margin-top:24px">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:12px;letter-spacing:0.06em;text-transform:uppercase">Your stack specifically</div>
+    <div class="pills">
+      <div class="pill" style="background:rgba(79,156,249,0.15);color:#4f9cf9">Python → FastAPI + AI</div>
+      <div class="pill" style="background:rgba(178,140,240,0.15);color:#b28cf0">TypeScript → React frontend</div>
+      <div class="pill" style="background:rgba(240,96,96,0.15);color:#f06060">SQL → PostgreSQL queries</div>
+      <div class="pill" style="background:rgba(160,160,144,0.12);color:#a0a090">Bash → Docker + Linux scripts</div>
+      <div class="pill" style="background:rgba(46,207,139,0.15);color:#2ecf8b">n8n (JS) → automation workflows</div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  const items = document.querySelectorAll('.nav-item');
+  items.forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + id + "'")) {
+      item.classList.add('active');
+    }
+  });
+  document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
